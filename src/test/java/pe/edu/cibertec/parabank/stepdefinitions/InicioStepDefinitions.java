@@ -8,6 +8,7 @@ import net.serenitybdd.screenplay.ensure.Ensure;
 import pe.edu.cibertec.parabank.questions.ElTitulo;
 import pe.edu.cibertec.parabank.tasks.AbrirParaBank;
 import pe.edu.cibertec.parabank.tasks.IrAlRegistro;
+import pe.edu.cibertec.parabank.utils.ClavesMemoria;
 
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 
@@ -22,11 +23,16 @@ public class InicioStepDefinitions {
     public void eligeLaOpcionDeRegistrarse() {
         theActorInTheSpotlight().attemptsTo(IrAlRegistro.desdeLaPaginaPrincipal());
     }
-
     @Then("ve el título {string}")
     public void veElTitulo(String titulo) {
+        String usuario = theActorInTheSpotlight().recall(ClavesMemoria.USUARIO);
+        String tituloFinal = (usuario != null && !usuario.isBlank())
+                ? titulo.replace("<usuario>", usuario)
+                : titulo;
+
         theActorInTheSpotlight().attemptsTo(
-                Ensure.that(ElTitulo.deLaPagina()).isEqualTo(titulo)
+                Ensure.that(ElTitulo.deLaPagina()).isEqualTo(tituloFinal)
         );
     }
+
 }
